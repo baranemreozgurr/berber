@@ -1,0 +1,6 @@
+<?php require_once __DIR__.'/../includes/functions.php'; require_admin(); $cur=basename($_SERVER['SCRIPT_NAME']);
+$menu=['index.php'=>'📊 Panel','calendar.php'=>'📅 Takvim','appointments.php'=>'🗓 Randevular','customers.php'=>'👥 Müşteriler','staff.php'=>'💈 Çalışanlar','services.php'=>'✂ Hizmetler','campaigns.php'=>'🎁 Kampanyalar','reviews.php'=>'⭐ Yorumlar','gallery.php'=>'🖼 Galeri','content.php'=>'📝 Site İçeriği','notifications.php'=>'🔔 Bildirimler','reports.php'=>'💰 Raporlar']; ?>
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Yönetim | <?= e(setting('site_name')) ?></title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=1"></head><body>
+<div class="adm"><aside class="side"><a class="logo" href="<?= url() ?>"><?= e(setting('site_name')) ?></a>
+<?php foreach($menu as $f=>$l): ?><a class="<?= $cur===$f?'on':'' ?>" href="<?= url('admin/'.$f) ?>"><?= $l ?></a><?php endforeach; ?><a href="<?= url('logout.php?t='.csrf()) ?>">⎋ Çıkış</a></aside><div class="main"><?php show_flash(); ?>

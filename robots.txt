@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /appointment.php
+Disallow: /account.php
+Sitemap: https://ALAN-ADINIZ.com/sitemap.php
